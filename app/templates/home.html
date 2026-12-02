@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Головна{% endblock %}
+{% block breadcrumb %}Головна{% endblock %}
+{% block content %}
+<section class="hero">
+ <div class="eyebrow"><span class="glow-dot"></span> ПРОЄКТ З ІНФОРМАЦІЙНОЇ БЕЗПЕКИ</div>
+ <h1>Керування обліковими записами <em>без компромісів.</em></h1>
+ <p>Сучасна система автентифікації з багаторівневим захистом, перевіркою особи та прозорим аудитом дій користувачів.</p>
+ <div class="hero-actions">
+   {% if user %}<a href="/profile" class="btn primary">Перейти до профілю <span>↗</span></a>{% else %}<a href="/register" class="btn primary">Створити обліковий запис <span>↗</span></a><a href="/login" class="btn ghost">Увійти →</a>{% endif %}
+ </div>
+ <div class="hero-decoration"><span>◈</span></div>
+</section>
+<div class="section-row"><div><div class="eyebrow dark">МОЖЛИВОСТІ СИСТЕМИ</div><h2>7 рівнів безпеки</h2></div><div class="section-hint">Всі завдання лабораторної роботи № 6</div></div>
+<div class="feature-grid">
+ {% set features = [
+   ('01','🔑','Реєстрація та вхід','Надійне хешування паролів Argon2id, перевірка складності та захищені сесії.'),
+   ('02','🧩','CAPTCHA','Cloudflare Turnstile із серверною перевіркою для захисту від ботів.'),
+   ('03','✉️','Email-активація','Одноразове посилання з терміном дії 24 години.'),
+   ('04','🛡️','Brute Force / RBAC','Блокування після 5 помилок, журнал входів і розмежування ролей.'),
+   ('05','📱','2FA / TOTP','Шестизначні коди з Google Authenticator та інших додатків.'),
+   ('06','🌐','Google OIDC','Автентифікація через Google з перевіркою особи.'),
+   ('07','♻️','Відновлення пароля','Одноразовий токен на 30 хвилин та завершення сесій після зміни.')
+ ] %}
+ {% for num, symbol, heading, description in features %}
+  <div class="feature-card"><div class="feature-card-top"><span class="feature-icon">{{ symbol }}</span><span class="feature-no">{{ num }}</span></div><h3>{{ heading }}</h3><p>{{ description }}</p></div>
+ {% endfor %}
+</div>
+{% endblock %}

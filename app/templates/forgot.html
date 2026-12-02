@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Відновлення{% endblock %}
+{% block breadcrumb %}Відновлення пароля{% endblock %}
+{% block content %}
+<div class="surface narrow-surface"><div class="icon-bubble pale">✉</div><div class="eyebrow dark">ВІДНОВЛЕННЯ ДОСТУПУ</div><h1 class="page-title">Забули пароль?</h1><p class="muted">Введіть email. Якщо обліковий запис знайдено, надішлемо одноразове посилання, дійсне 30 хвилин.</p>
+<form action="/forgot-password" method="post" class="form-fields"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Електронна пошта<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label><button class="btn primary full" type="submit">Надіслати посилання →</button></form><p class="small-bottom"><a href="/login">← Повернутися до входу</a></p></div>
+{% endblock %}

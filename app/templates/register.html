@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Реєстрація{% endblock %}
+{% block breadcrumb %}Створення акаунта{% endblock %}
+{% block head %}<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>{% endblock %}
+{% block content %}
+<div class="form-layout"><div class="form-card">
+ <div class="eyebrow dark">ПОЧАТОК РОБОТИ</div><h1 class="page-title">Створити акаунт</h1><p class="muted">Захищена реєстрація в кілька кроків.</p>
+ <form method="post" action="/register" class="form-fields">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Повне ім’я<input name="full_name" placeholder="Олександр Петренко" autocomplete="name" maxlength="150" required value="{{ full_name|default('') }}"></label>
+  <label>Електронна пошта<input type="email" name="email" placeholder="you@example.com" autocomplete="email" required maxlength="254" value="{{ email|default('') }}"></label>
+  <label>Пароль<input id="password" type="password" name="password" placeholder="Не менше 8 символів" autocomplete="new-password" required minlength="8" maxlength="128"></label>
+  <div class="password-meter"><div class="meter-track"><span id="meter-bar"></span></div><span id="meter-label">Введіть пароль</span></div>
+  <div class="requirements">✓ Від 8 символів &nbsp; ✓ Велика і мала літери<br>✓ Цифра &nbsp; ✓ Спеціальний символ</div>
+  <div class="captcha-frame"><span class="mini-label">ЗАХИСТ ВІД БОТІВ</span><div class="cf-turnstile" data-sitekey="{{ turnstile_sitekey }}" data-theme="light"></div></div>
+  <button class="btn primary full" type="submit">Зареєструватися <span>↗</span></button>
+ </form>
+ <p class="small-bottom">Вже є акаунт? <a href="/login">Увійти</a></p>
+ </div><div class="form-aside"><div class="icon-bubble">✦</div><h2>Ваші дані<br>під захистом.</h2><p>Паролі ніколи не зберігаються у відкритому вигляді, а активувати акаунт можна лише через підтвердження електронної пошти.</p><div class="tag-row"><span>ARGON2ID</span><span>CSRF</span><span>TURNSTILE</span></div></div></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', path='/app.js') }}"></script>{% endblock %}

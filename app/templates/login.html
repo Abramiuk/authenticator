@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Вхід{% endblock %}
+{% block breadcrumb %}Автентифікація{% endblock %}
+{% block content %}
+<div class="form-layout"><div class="form-card">
+ <div class="eyebrow dark">З ПОВЕРНЕННЯМ</div><h1 class="page-title">Увійти в акаунт</h1><p class="muted">Введіть облікові дані, щоб продовжити.</p>
+ <form action="/login" method="post" class="form-fields">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <label>Електронна пошта<input type="email" name="email" autocomplete="email" required placeholder="you@example.com" value="{{ email|default('') }}"></label>
+  <label>Пароль<input type="password" name="password" autocomplete="current-password" required placeholder="Ваш пароль"></label>
+  <div class="inline-between"><span class="micro">Обмеження: 5 невдалих спроб</span><a href="/forgot-password" class="text-link">Забули пароль?</a></div>
+  <button type="submit" class="btn primary full">Увійти <span>↗</span></button>
+ </form>
+ <div class="divider-text"><span>АБО</span></div>
+ {% if google_enabled %}<a href="/auth/google" class="btn google full"><span class="google-mark">G</span> Продовжити з Google</a>{% else %}<div class="disabled-provider"><span class="google-mark">G</span> Google OIDC <span class="pill-muted">Налаштуйте ключі в .env</span></div>{% endif %}
+ <p class="small-bottom">Немає акаунта? <a href="/register">Зареєструватися</a></p>
+ </div><div class="form-aside login-aside"><div class="icon-bubble">⌁</div><h2>Безпечний вхід.<br>Без зайвих ризиків.</h2><p>Після входу з увімкненим 2FA знадобиться додаткове підтвердження одноразовим кодом.</p><div class="tag-row"><span>RATE LIMIT</span><span>2FA</span><span>OIDC</span></div></div></div>
+{% endblock %}

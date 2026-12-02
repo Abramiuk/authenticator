@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Профіль{% endblock %}
+{% block breadcrumb %}Мій профіль{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow dark">ПЕРСОНАЛЬНИЙ КАБІНЕТ</div><h1 class="page-title">Мій профіль</h1><p class="muted">Персональні дані та налаштування безпеки.</p></div><span class="status {% if user.is_verified %}status-ok{% else %}status-warning{% endif %}">{{ '● Підтверджений' if user.is_verified else '● Не активований' }}</span></div>
+<div class="dashboard-grid"><section class="surface profile-main">
+ <div class="identity"><span class="large-avatar">{{ user.full_name[:1]|upper }}</span><div><h2>{{ user.full_name }}</h2><p>{{ user.email }}</p><span class="role-label">{{ 'ADMINISTRATOR' if user.role == 'admin' else 'USER' }}</span></div></div>
+ <div class="line"></div>
+ <div class="profile-info"><div><span>Дата реєстрації</span><strong>{{ user.created_at.strftime('%d.%m.%Y') }}</strong></div><div><span>Активація пошти</span><strong>{{ 'Підтверджено ✓' if user.is_verified else 'Очікує підтвердження' }}</strong></div><div><span>Двофакторна автентифікація</span><strong>{{ 'Увімкнено ✓' if user.totp_enabled else 'Вимкнено' }}</strong></div><div><span>Google-вхід</span><strong>{{ 'Прив’язано' if user.google_sub else 'Не прив’язано' }}</strong></div></div>
+ {% if user.is_verified %}
+ <div class="line"></div><h3 class="card-subtitle">Редагувати ім’я</h3>
+ <form action="/profile/name" method="post" class="inline-form"><input type="hidden" name="csrf" value="{{ csrf }}"><input name="full_name" value="{{ user.full_name }}" required maxlength="150"><button class="btn primary" type="submit">Зберегти</button></form>
+ {% else %}
+ <div class="pending-box"><strong>Підтвердіть email</strong><p>Ми надіслали вам лист з одноразовим посиланням на 24 години. Без активації більшість функцій недоступні.</p><form method="post" action="/activation/resend"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn primary" type="submit">Надіслати лист повторно</button></form></div>
+ {% endif %}
+ </section>
+ <section class="right-stack"><div class="surface security-card"><div class="eyebrow dark">СТАН ЗАХИСТУ</div><div class="big-shield">♢</div><h3>{{ 'Захист посилено' if user.totp_enabled else 'Посильте свій захист' }}</h3><p>Двофакторна автентифікація допомагає запобігти несанкціонованому входу навіть у випадку компрометації пароля.</p>{% if user.is_verified %}<a class="btn secondary full" href="/2fa">Керувати 2FA <span>→</span></a>{% endif %}</div>
+ <div class="surface small-card"><h3>Забули або хочете змінити пароль?</h3><p>Надішлемо одноразове посилання на вашу пошту.</p><a href="/forgot-password" class="text-link">Відновити пароль →</a></div>
+ {% if user.role == 'admin' %}<div class="surface small-card"><h3>Панель адміністратора</h3><p>Користувачі, статуси, журнал безпеки та блокування.</p><a href="/admin" class="text-link">Відкрити панель →</a></div>{% endif %}
+ </section></div>
+{% endblock %}

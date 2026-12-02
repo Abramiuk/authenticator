@@ -1,0 +1,12 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+sqlalchemy>=2.0,<3
+jinja2>=3.1,<4
+python-multipart>=0.0.9,<1
+argon2-cffi>=23,<26
+qrcode[pil]>=7.4,<9
+cryptography>=43,<47
+pyjwt[crypto]>=2.8,<3
+httpx>=0.27,<1
+python-dotenv>=1.0,<2
+itsdangerous>=2.2,<3

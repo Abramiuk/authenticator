@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{% block title %}SecureAccounts{% endblock %} · Lab 6</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="/"><span class="brand-icon">✳</span><span>Secure<span class="brand-accent">Accounts</span><small>LABORATORY PROJECT / № 06</small></span></a>
+    <div class="sidebar-heading">НАВІГАЦІЯ</div>
+    <nav class="navigation">
+      <a href="/" class="nav-link"><span class="nav-symbol">⌂</span> Головна</a>
+      {% if user %}
+        <a href="/profile" class="nav-link"><span class="nav-symbol">◉</span> Мій профіль</a>
+        {% if user.is_verified %}<a href="/2fa" class="nav-link"><span class="nav-symbol">◈</span> Двофакторний захист</a>{% endif %}
+        {% if user.role == 'admin' %}<a href="/admin" class="nav-link"><span class="nav-symbol">▦</span> Адміністрування</a>{% endif %}
+      {% else %}
+        <a href="/login" class="nav-link"><span class="nav-symbol">→</span> Увійти</a>
+        <a href="/register" class="nav-link"><span class="nav-symbol">＋</span> Реєстрація</a>
+      {% endif %}
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="small-pill">◆ Security Lab</span>
+      <p>RBAC · Argon2id · TOTP · OAuth · CAPTCHA</p>
+      {% if user %}
+        <form action="/logout" method="post">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button type="submit" class="nav-logout">↪ Вийти з акаунта</button>
+        </form>
+      {% endif %}
+    </div>
+  </aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="breadcrumbs">LAB 06 <span class="sep">/</span> {% block breadcrumb %}Огляд{% endblock %}</span>
+      <span class="topright">{% if user %}<span class="avatar">{{ user.full_name[:1]|upper }}</span><span class="username">{{ user.full_name }}</span>{% else %}<span class="connection-dot"></span> Захищений вебзастосунок{% endif %}</span>
+    </header>
+    <nav class="mobile-nav">
+      <a href="/">Головна</a>
+      {% if user %}<a href="/profile">Профіль</a>{% if user.is_verified %}<a href="/2fa">2FA</a>{% endif %}{% if user.role == 'admin' %}<a href="/admin">Адмін</a>{% endif %}
+      {% else %}<a href="/login">Вхід</a><a href="/register">Реєстрація</a>{% endif %}
+    </nav>
+    <div class="content-inner">
+      {% if message %}<div class="notice">✓ {{ message }}</div>{% endif %}
+      {% if error %}<div class="alert">⚠ {{ error }}</div>{% endif %}
+      {% block content %}{% endblock %}
+      <footer class="footer">SecureAccounts <span>·</span> Навчальний проєкт з безпеки облікових записів <span>·</span> 2026</footer>
+    </div>
+  </main>
+</div>
+{% block scripts %}{% endblock %}
+</body>
+</html>
